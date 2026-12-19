@@ -1,40 +1,45 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome file</title>
+    <link rel="stylesheet" href="https://stackedit.io/style.css" />
+  </head>
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Welcome file</title>
-  <link rel="stylesheet" href="https://stackedit.io/style.css" />
-</head>
-
-<body class="stackedit">
-  <div class="stackedit__html"><h1 id="📘-documentación-técnica-configuración-de-red-en-cisco-packet-tracer">📘 Documentación Técnica: Configuración de Red en Cisco Packet Tracer</h1>
-<p><strong>Topología implementada con dispositivos:</strong></p>
-<ul>
-<li>
-<p>Switch Cisco 2950</p>
-</li>
-<li>
-<p>Router Cisco 1841</p>
-</li>
-<li>
-<p>Conexiones FastEthernet y Serial</p>
-</li>
-<li>
-<p>Configuración de VLANs, Subinterfaces y Rutas Estáticas</p>
-</li>
-</ul>
-<hr>
-<h2 id="🔹-1.-configuración-del-switch-1">🔹 1. Configuración del Switch 1</h2>
-<h3 id="acceso-al-modo-de-configuración">1.1 Acceso al Modo de Configuración</h3>
-<pre class=" language-bash"><code class="prism  language-bash">Switch<span class="token operator">&gt;</span> <span class="token function">enable</span>
+  <body class="stackedit">
+    <div class="stackedit__html">
+      <h1
+        id="📘-documentación-técnica-configuración-de-red-en-cisco-packet-tracer">📘 Documentación Técnica: Configuración de Red en Cisco Packet Tracer</h1>
+      <p><strong>Topología implementada con dispositivos:</strong></p>
+      <ul>
+        <li>
+          <p>Switch Cisco 2950</p>
+        </li>
+        <li>
+          <p>Router Cisco 1841</p>
+        </li>
+        <li>
+          <p>Conexiones FastEthernet y Serial</p>
+        </li>
+        <li>
+          <p>Configuración de VLANs, Subinterfaces y Rutas Estáticas</p>
+        </li>
+      </ul>
+      <hr>
+      <h2
+        id="🔹-1.-configuración-del-switch-1">🔹 1. Configuración del Switch 1</h2>
+      <h3
+        id="acceso-al-modo-de-configuración">1.1 Acceso al Modo de Configuración</h3>
+      <pre
+        class=" language-bash"><code class="prism  language-bash">Switch<span class="token operator">&gt;</span> <span class="token function">enable</span>
 Switch<span class="token comment"># configure terminal</span>
 
 </code></pre>
-<hr>
-<h3 id="creación-de-vlans">1.2 Creación de VLANs</h3>
-<pre class=" language-bash"><code class="prism  language-bash">Switch<span class="token punctuation">(</span>config<span class="token punctuation">)</span><span class="token comment"># vlan 10</span>
+      <hr>
+      <h3 id="creación-de-vlans">1.2 Creación de VLANs</h3>
+      <pre
+        class=" language-bash"><code class="prism  language-bash">Switch<span class="token punctuation">(</span>config<span class="token punctuation">)</span><span class="token comment"># vlan 10</span>
 Switch<span class="token punctuation">(</span>config-vlan<span class="token punctuation">)</span><span class="token comment"># name Medico_General</span>
 Switch<span class="token punctuation">(</span>config-vlan<span class="token punctuation">)</span><span class="token comment"># exit</span>
 
@@ -43,9 +48,11 @@ Switch<span class="token punctuation">(</span>config-vlan<span class="token punc
 Switch<span class="token punctuation">(</span>config-vlan<span class="token punctuation">)</span><span class="token comment"># exit</span>
 
 </code></pre>
-<hr>
-<h3 id="asignación-de-puertos-a-vlans">1.3 Asignación de Puertos a VLANs</h3>
-<pre class=" language-bash"><code class="prism  language-bash">Switch<span class="token punctuation">(</span>config<span class="token punctuation">)</span><span class="token comment"># interface f0/5</span>
+      <hr>
+      <h3
+        id="asignación-de-puertos-a-vlans">1.3 Asignación de Puertos a VLANs</h3>
+      <pre
+        class=" language-bash"><code class="prism  language-bash">Switch<span class="token punctuation">(</span>config<span class="token punctuation">)</span><span class="token comment"># interface f0/5</span>
 Switch<span class="token punctuation">(</span>config-if<span class="token punctuation">)</span><span class="token comment"># switchport mode access</span>
 Switch<span class="token punctuation">(</span>config-if<span class="token punctuation">)</span><span class="token comment"># switchport access vlan 10</span>
 Switch<span class="token punctuation">(</span>config-if<span class="token punctuation">)</span><span class="token comment"># exit</span>
@@ -66,35 +73,41 @@ Switch<span class="token punctuation">(</span>config-if<span class="token punctu
 Switch<span class="token punctuation">(</span>config-if<span class="token punctuation">)</span><span class="token comment"># exit</span>
 
 </code></pre>
-<hr>
-<h3 id="configurar-puerto-trunk-conexión-al-router">1.4 Configurar Puerto Trunk (conexión al router)</h3>
-<pre class=" language-bash"><code class="prism  language-bash">Switch<span class="token punctuation">(</span>config<span class="token punctuation">)</span><span class="token comment"># interface f0/1</span>
+      <hr>
+      <h3
+        id="configurar-puerto-trunk-conexión-al-router">1.4 Configurar Puerto Trunk (conexión al router)</h3>
+      <pre
+        class=" language-bash"><code class="prism  language-bash">Switch<span class="token punctuation">(</span>config<span class="token punctuation">)</span><span class="token comment"># interface f0/1</span>
 Switch<span class="token punctuation">(</span>config-if<span class="token punctuation">)</span><span class="token comment"># switchport mode trunk</span>
 Switch<span class="token punctuation">(</span>config-if<span class="token punctuation">)</span><span class="token comment"># exit</span>
 
 </code></pre>
-<hr>
-<h3 id="verificación-de-vlans">1.5 Verificación de VLANs</h3>
-<pre class=" language-bash"><code class="prism  language-bash">Switch<span class="token comment"># show vlan brief</span>
+      <hr>
+      <h3 id="verificación-de-vlans">1.5 Verificación de VLANs</h3>
+      <pre
+        class=" language-bash"><code class="prism  language-bash">Switch<span class="token comment"># show vlan brief</span>
 Switch<span class="token comment"># show interfaces trunk</span>
 
 </code></pre>
-<p><strong>Resultado esperado:</strong></p>
-<ul>
-<li>
-<p><code>Fa0/4</code> y <code>Fa0/5</code>: VLAN 10 <code>Medico_General</code></p>
-</li>
-<li>
-<p><code>Fa0/2</code> y <code>Fa0/3</code>: VLAN 20 <code>Enfermeria</code></p>
-</li>
-<li>
-<p><code>Fa0/1</code>: configurado como <strong>trunk</strong></p>
-</li>
-</ul>
-<hr>
-<h2 id="🔹-2.-configuración-del-router-1-router-on-a-stick">🔹 2. Configuración del Router 1 (Router-on-a-Stick)</h2>
-<h3 id="crear-subinterfaces-para-inter-vlan-routing">2.1 Crear Subinterfaces para Inter-VLAN Routing</h3>
-<pre class=" language-bash"><code class="prism  language-bash">Router<span class="token operator">&gt;</span> <span class="token function">enable</span>
+      <p><strong>Resultado esperado:</strong></p>
+      <ul>
+        <li>
+          <p><code>Fa0/4</code> y <code>Fa0/5</code>: VLAN 10 <code>Medico_General</code></p>
+        </li>
+        <li>
+          <p><code>Fa0/2</code> y <code>Fa0/3</code>: VLAN 20 <code>Enfermeria</code></p>
+        </li>
+        <li>
+          <p><code>Fa0/1</code>: configurado como <strong>trunk</strong></p>
+        </li>
+      </ul>
+      <hr>
+      <h2
+        id="🔹-2.-configuración-del-router-1-router-on-a-stick">🔹 2. Configuración del Router 1 (Router-on-a-Stick)</h2>
+      <h3
+        id="crear-subinterfaces-para-inter-vlan-routing">2.1 Crear Subinterfaces para Inter-VLAN Routing</h3>
+      <pre
+        class=" language-bash"><code class="prism  language-bash">Router<span class="token operator">&gt;</span> <span class="token function">enable</span>
 Router<span class="token comment"># config terminal</span>
 
 Router<span class="token punctuation">(</span>config<span class="token punctuation">)</span><span class="token comment"># interface f0/0.10</span>
@@ -110,37 +123,45 @@ Router<span class="token punctuation">(</span>config-subif<span class="token pun
 Router<span class="token punctuation">(</span>config-subif<span class="token punctuation">)</span><span class="token comment"># exit</span>
 
 </code></pre>
-<hr>
-<h3 id="configurar-interfaz-serial-enlace-a-otro-router">2.2 Configurar Interfaz Serial (enlace a otro router)</h3>
-<pre class=" language-bash"><code class="prism  language-bash">Router<span class="token punctuation">(</span>config<span class="token punctuation">)</span><span class="token comment"># interface s0/1/0</span>
+      <hr>
+      <h3
+        id="configurar-interfaz-serial-enlace-a-otro-router">2.2 Configurar Interfaz Serial (enlace a otro router)</h3>
+      <pre
+        class=" language-bash"><code class="prism  language-bash">Router<span class="token punctuation">(</span>config<span class="token punctuation">)</span><span class="token comment"># interface s0/1/0</span>
 Router<span class="token punctuation">(</span>config-if<span class="token punctuation">)</span><span class="token comment"># ip address 172.16.1.2 255.255.255.252</span>
 Router<span class="token punctuation">(</span>config-if<span class="token punctuation">)</span><span class="token comment"># no shutdown</span>
 Router<span class="token punctuation">(</span>config-if<span class="token punctuation">)</span><span class="token comment"># exit</span>
 
 </code></pre>
-<hr>
-<h3 id="configurar-ruta-estática-si-aplica">2.3 Configurar Ruta Estática (si aplica)</h3>
-<pre class=" language-bash"><code class="prism  language-bash">Router<span class="token punctuation">(</span>config<span class="token punctuation">)</span><span class="token comment"># ip route 172.16.0.0 255.255.255.128 s0/1/0</span>
+      <hr>
+      <h3
+        id="configurar-ruta-estática-si-aplica">2.3 Configurar Ruta Estática (si aplica)</h3>
+      <pre
+        class=" language-bash"><code class="prism  language-bash">Router<span class="token punctuation">(</span>config<span class="token punctuation">)</span><span class="token comment"># ip route 172.16.0.0 255.255.255.128 s0/1/0</span>
 
 </code></pre>
-<hr>
-<h3 id="verificación-en-router-1">2.4 Verificación en Router 1</h3>
-<pre class=" language-bash"><code class="prism  language-bash">show ip interface brief
+      <hr>
+      <h3 id="verificación-en-router-1">2.4 Verificación en Router 1</h3>
+      <pre
+        class=" language-bash"><code class="prism  language-bash">show ip interface brief
 show running-config
 
 </code></pre>
-<hr>
-<h2 id="🔹-3.-configuración-del-router-0">🔹 3. Configuración del Router 0</h2>
-<h3 id="asignación-de-ips">3.1 Asignación de IPs</h3>
-<h4 id="fastethernet00">FastEthernet0/0</h4>
-<pre class=" language-bash"><code class="prism  language-bash">interface FastEthernet0/0
+      <hr>
+      <h2
+        id="🔹-3.-configuración-del-router-0">🔹 3. Configuración del Router 0</h2>
+      <h3 id="asignación-de-ips">3.1 Asignación de IPs</h3>
+      <h4 id="fastethernet00">FastEthernet0/0</h4>
+      <pre
+        class=" language-bash"><code class="prism  language-bash">interface FastEthernet0/0
 ip address 172.16.0.193 255.255.255.224
 no <span class="token function">shutdown</span>
 <span class="token keyword">exit</span>
 
 </code></pre>
-<h4 id="interfaces-seriales">Interfaces Seriales</h4>
-<pre class=" language-bash"><code class="prism  language-bash">interface Serial0/1/0
+      <h4 id="interfaces-seriales">Interfaces Seriales</h4>
+      <pre
+        class=" language-bash"><code class="prism  language-bash">interface Serial0/1/0
 ip address 172.16.1.1 255.255.255.252
 no <span class="token function">shutdown</span>
 <span class="token keyword">exit</span>
@@ -151,20 +172,24 @@ no <span class="token function">shutdown</span>
 <span class="token keyword">exit</span>
 
 </code></pre>
-<hr>
-<h3 id="configuración-de-rutas-estáticas">3.2 Configuración de Rutas Estáticas</h3>
-<pre class=" language-bash"><code class="prism  language-bash">ip route 172.16.0.0 255.255.255.128 s0/1/0
+      <hr>
+      <h3
+        id="configuración-de-rutas-estáticas">3.2 Configuración de Rutas Estáticas</h3>
+      <pre
+        class=" language-bash"><code class="prism  language-bash">ip route 172.16.0.0 255.255.255.128 s0/1/0
 ip route 172.16.0.128 255.255.255.192 s0/1/0
 ip route 172.16.0.224 255.255.255.224 s0/1/1
 
 </code></pre>
-<hr>
-<h3 id="verificación">3.3 Verificación</h3>
-<pre class=" language-bash"><code class="prism  language-bash">show ip route
+      <hr>
+      <h3 id="verificación">3.3 Verificación</h3>
+      <pre
+        class=" language-bash"><code class="prism  language-bash">show ip route
 
 </code></pre>
-<p><strong>Salida esperada:</strong></p>
-<pre class=" language-plaintext"><code class="prism  language-plaintext">C 172.16.0.192/27 FastEthernet0/0
+      <p><strong>Salida esperada:</strong></p>
+      <pre
+        class=" language-plaintext"><code class="prism  language-plaintext">C 172.16.0.192/27 FastEthernet0/0
 S 172.16.0.0/25     Serial0/1/0
 S 172.16.0.128/26   Serial0/1/0
 S 172.16.0.224/27   Serial0/1/1
@@ -172,44 +197,50 @@ C 172.16.1.0/30     Serial0/1/0
 C 172.16.1.4/30     Serial0/1/1
 
 </code></pre>
-<hr>
-<h2 id="🔹-4.-configuración-del-router-2">🔹 4. Configuración del Router 2</h2>
-<h3 id="interfaces">4.1 Interfaces</h3>
-<h4 id="fastethernet00-1">FastEthernet0/0</h4>
-<pre class=" language-bash"><code class="prism  language-bash">interface FastEthernet0/0
+      <hr>
+      <h2
+        id="🔹-4.-configuración-del-router-2">🔹 4. Configuración del Router 2</h2>
+      <h3 id="interfaces">4.1 Interfaces</h3>
+      <h4 id="fastethernet00-1">FastEthernet0/0</h4>
+      <pre
+        class=" language-bash"><code class="prism  language-bash">interface FastEthernet0/0
 ip address 172.16.0.225 255.255.255.224
 no <span class="token function">shutdown</span>
 
 </code></pre>
-<blockquote>
-<p>IP válida dentro del rango <code>.225</code> a <code>.254</code> en la subred <code>/27</code>.</p>
-</blockquote>
-<h4 id="serial010">Serial0/1/0</h4>
-<pre class=" language-bash"><code class="prism  language-bash">interface Serial0/1/0
+      <blockquote>
+        <p>IP válida dentro del rango <code>.225</code> a <code>.254</code> en la subred <code>/27</code>.</p>
+      </blockquote>
+      <h4 id="serial010">Serial0/1/0</h4>
+      <pre
+        class=" language-bash"><code class="prism  language-bash">interface Serial0/1/0
 ip address 172.16.1.6 255.255.255.252
 no <span class="token function">shutdown</span>
 
 </code></pre>
-<hr>
-<h3 id="rutas-estáticas">4.2 Rutas Estáticas</h3>
-<pre class=" language-bash"><code class="prism  language-bash">ip route 172.16.0.192 255.255.255.224 s0/1/0
+      <hr>
+      <h3 id="rutas-estáticas">4.2 Rutas Estáticas</h3>
+      <pre
+        class=" language-bash"><code class="prism  language-bash">ip route 172.16.0.192 255.255.255.224 s0/1/0
 ip route 172.16.0.0 255.255.255.128 s0/1/0
 ip route 172.16.0.128 255.255.255.192 s0/1/0
 
 </code></pre>
-<hr>
-<h2 id="🔹-5.-guardar-configuración">🔹 5. Guardar Configuración</h2>
-<pre class=" language-bash"><code class="prism  language-bash">Switch<span class="token comment"># write memory</span>
+      <hr>
+      <h2 id="🔹-5.-guardar-configuración">🔹 5. Guardar Configuración</h2>
+      <pre
+        class=" language-bash"><code class="prism  language-bash">Switch<span class="token comment"># write memory</span>
 Router<span class="token comment"># write memory</span>
 
 </code></pre>
-<hr>
-<h2 id="🔹-6.-comprobación-de-conectividad">🔹 6. Comprobación de Conectividad</h2>
-<pre class=" language-bash"><code class="prism  language-bash"><span class="token function">ping</span> 172.16.1.5
+      <hr>
+      <h2
+        id="🔹-6.-comprobación-de-conectividad">🔹 6. Comprobación de Conectividad</h2>
+      <pre
+        class=" language-bash"><code class="prism  language-bash"><span class="token function">ping</span> 172.16.1.5
 <span class="token function">ping</span> 172.16.0.193
 
 </code></pre>
-</div>
-</body>
-
+    </div>
+  </body>
 </html>
